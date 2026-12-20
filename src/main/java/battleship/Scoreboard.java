@@ -38,7 +38,7 @@ public class Scoreboard {
         return System.getProperty("scoreboard.db.key", USER + "-scoreboard");
     }
 
-    private static Connection getConnection() throws SQLException {
+    static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL, USER, resolveDbCredentials());
     }
 

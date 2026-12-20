@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Timeout;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -31,8 +30,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * - The tests use the real database (./data/scoreboard): the JOGOS table is dropped before and after each test.
  */
 public class ScoreboardTest {
-
-    private static final String DB_URL = "jdbc:h2:./data/scoreboard";
 
     private PrintStream originalOut;
     private PrintStream originalErr;
@@ -62,14 +59,14 @@ public class ScoreboardTest {
     // ---------- helpers ----------
 
     private void sql(String statement) throws SQLException {
-        try (Connection c = DriverManager.getConnection(DB_URL, "sa", "");
+        try (Connection c = Scoreboard.getConnection();
              Statement s = c.createStatement()) {
             s.execute(statement);
         }
     }
 
     private int countGames() throws SQLException {
-        try (Connection c = DriverManager.getConnection(DB_URL, "sa", "");
+        try (Connection c = Scoreboard.getConnection();
              Statement s = c.createStatement();
              ResultSet rs = s.executeQuery("SELECT COUNT(*) FROM JOGOS")) {
             rs.next();
@@ -103,7 +100,7 @@ public class ScoreboardTest {
     @Timeout(10)
     @DisplayName("initDatabase: base de dados em modo exclusivo rejeita a ligação e o erro é reportado")
     void initDatabase2() throws SQLException {
-        try (Connection lock = DriverManager.getConnection(DB_URL, "sa", "");
+        try (Connection lock = Scoreboard.getConnection();
              Statement s = lock.createStatement()) {
             s.execute("SET EXCLUSIVE 1");
             try {
