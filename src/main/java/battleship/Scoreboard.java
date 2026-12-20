@@ -31,11 +31,7 @@ public class Scoreboard {
     }
 
     private static String resolveDbCredentials() {
-        String configured = System.getenv("SCOREBOARD_DB_KEY");
-        if (configured != null && !configured.isBlank()) {
-            return configured;
-        }
-        return System.getProperty("scoreboard.db.key", USER + "-scoreboard");
+        return java.util.Objects.requireNonNullElse(System.getenv("SCOREBOARD_DB_KEY"), USER + "-scoreboard");
     }
 
     static Connection getConnection() throws SQLException {
