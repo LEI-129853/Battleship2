@@ -206,6 +206,18 @@
 					<outputDirectory>${project.basedir}/docs</outputDirectory>
 				</configuration>
 			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.11.2</version>
+				<configuration>
+					<outputDirectory>${project.basedir}/docs</outputDirectory>
+					<reportOutputDirectory>${project.basedir}/docs</reportOutputDirectory>
+					<destDir>apidocs</destDir>
+					<doclint>none</doclint>
+					<failOnError>false</failOnError>
+				</configuration>
+			</plugin>
 		</plugins>
 	</build>
 </project>
