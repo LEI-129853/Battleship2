@@ -17,6 +17,13 @@
 
 ---
 
+---
+
+## 🌐 Aplicação Pública na Cloud (SnapDeploy)
+
+- **URL Público (REST API):** [https://battleship-game-91332.containers.snapdeploy.app](https://battleship-game-91332.containers.snapdeploy.app)
+- **Endpoints disponíveis:** `POST /register` e `POST /game/{gameId}/shots` *(ver documentação em [`STUDENT_API.md`](STUDENT_API.md))*
+
 ## 👥 Grupo
 
 | Nome | Nº de estudante | Conta GitHub | Requisito (Issue) |
