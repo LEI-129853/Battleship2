@@ -21,12 +21,17 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
   cicd-pipeline:
     name: Build, Test, SonarQube, Docker Hub & GitHub Pages
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       # 1. Fazer checkout do código
@@ -92,18 +97,18 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/battleship-game:latest
 
-      # 8. Atualizar a documentação no GitHub Pages (docs/apidocs)
+      # 8. Atualizar a documentação no GitHub Pages (docs + docs/apidocs)
       - name: 8a. Generate Javadoc in docs/apidocs
         run: mvn -B javadoc:javadoc
 
-      - name: 8b. Commit and push updated Javadoc to GitHub Pages
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/apidocs
-          if git diff --cached --quiet; then
-            echo "Sem alterações no Javadoc."
-          else
-            git commit -m "docs: atualizar Javadoc no GitHub Pages [skip ci]"
-            git push
-          fi
+      - name: 8b. Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: 8c. Upload docs artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: docs
+
+      - name: 8d. Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
