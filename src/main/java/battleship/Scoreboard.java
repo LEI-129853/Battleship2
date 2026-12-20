@@ -11,7 +11,6 @@ public class Scoreboard {
     // A base de dados será guardada num ficheiro local na pasta data do projeto
     private static final String DB_URL = "jdbc:h2:./data/scoreboard";
     private static final String USER = "sa";
-    private static final String PASS = "";
     public static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     /**
@@ -31,8 +30,16 @@ public class Scoreboard {
         }
     }
 
+    private static String resolveDbCredentials() {
+        String configured = System.getenv("SCOREBOARD_DB_KEY");
+        if (configured != null && !configured.isBlank()) {
+            return configured;
+        }
+        return System.getProperty("scoreboard.db.key", USER + "-scoreboard");
+    }
+
     private static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL, USER, PASS);
+        return DriverManager.getConnection(DB_URL, USER, resolveDbCredentials());
     }
 
     /**
